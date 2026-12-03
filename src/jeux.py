@@ -1,4 +1,4 @@
-﻿"""
+"""
 src/jeux.py - Projet 2 : jeux sequentiels (Groupe 2, ENSA Safi)
 Fonctions pures (sans LangChain).
 
@@ -304,9 +304,78 @@ def ultimatum(total=10, accepte_indifference=True):
 # ----------------------------------------------------------------------------
 # A coder (S3)
 # ----------------------------------------------------------------------------
-def mille_pattes(n=3):
-    """[S3] Arbre du mille-pattes a n etapes (Stop des la 1re etape predit)."""
-    raise NotImplementedError("S3")
+
+N_MAX_MILLE_PATTES = 200
+
+
+def gains_arret(k, n):
+    """Gains du joueur qui s'arrete a l'etape k et de son adversaire."""
+    return k, max(0, k - 2)
+
+
+def gains_fin(n):
+    """Gains si les joueurs continuent jusqu'a la derniere etape."""
+    return n - 1, n + 1
+
+
+def mille_pattes(n=3, f_arret=gains_arret, f_fin=gains_fin):
+    """
+    Construit un arbre de mille-pattes a n etapes.
+
+    J1 joue aux etapes impaires et J2 aux etapes paires.
+    Chaque joueur choisit Stop ou Continuer.
+    L'arbre est construit de la derniere etape vers la premiere.
+    """
+    if not isinstance(n, int) or isinstance(n, bool):
+        raise ValueError("n doit etre un entier")
+
+    if not (1 <= n <= N_MAX_MILLE_PATTES):
+        raise ValueError(f"n doit etre entre 1 et {N_MAX_MILLE_PATTES}")
+
+    j = (n - 1) % 2
+    m, o = f_fin(n)
+
+    fin = [0, 0]
+    fin[j], fin[1 - j] = m, o
+
+    suite = {"gains": fin}
+
+    for k in range(n, 0, -1):
+        j = (k - 1) % 2
+
+        m, o = f_arret(k, n)
+
+        stop = [0, 0]
+        stop[j], stop[1 - j] = m, o
+
+        suite = {
+            "joueur": j,
+            "actions": {
+                "Stop": {"gains": stop},
+                "Continuer": suite
+            }
+        }
+
+    return suite
+
+
+def resoudre_mille_pattes(n=3, f_arret=gains_arret, f_fin=gains_fin):
+    """
+    Resout le mille-pattes par induction a rebours.
+
+    Le plan contient une action pour chaque noeud,
+    meme pour les noeuds qui ne sont pas parcourus.
+    """
+    arbre = mille_pattes(n, f_arret, f_fin)
+
+    solution = backward_induction(arbre)
+
+    solution["n"] = n
+    solution["stop_premiere_etape"] = (
+        solution["chemin"] == ["Stop"]
+    )
+
+    return solution
 
 
 def jeu_entree():
