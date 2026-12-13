@@ -32,3 +32,5 @@ htmlcov/
 .DS_Store
 Thumbs.db
 *.pyc
+
+resultats_scripte/
