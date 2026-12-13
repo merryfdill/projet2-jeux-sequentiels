@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import itertools
 import math
+import numbers
 
 import numpy as np
 
@@ -152,6 +153,68 @@ def sous_jeu_simultane(A, B, tol=TOL):
 # ----------------------------------------------------------------------------
 # 2. Induction a rebours : un plan (cours) ou tous les plans (egalites)
 # ----------------------------------------------------------------------------
+N_MAX_NOEUDS = 200_000      # plafond de taille d'un arbre
+PROFONDEUR_MAX = 400        # plafond de profondeur (la resolution est recursive)
+
+
+def valider_arbre(noeud, max_noeuds=N_MAX_NOEUDS, profondeur_max=PROFONDEUR_MAX):
+    """Verifie le format d'un arbre (JSON) et plafonne sa taille.
+
+    Retourne {"noeuds", "feuilles", "profondeur"} ou leve ValueError.
+    Parcours iteratif (sans recursion). Verifie : gains = 2 nombres finis ; joueur = 0 ou 1 ;
+    actions = dictionnaire non vide dont les noms sont des chaines sans "/" ;
+    sous-jeu = matrices A et B rectangulaires de meme forme."""
+    pile = [(noeud, 1)]
+    nb = feuilles = prof = 0
+    while pile:
+        n, d = pile.pop()
+        nb += 1
+        if nb > max_noeuds:
+            raise ValueError(f"Arbre trop grand (plus de {max_noeuds} noeuds)")
+        if d > profondeur_max:
+            raise ValueError(f"Arbre trop profond (plus de {profondeur_max} niveaux)")
+        prof = max(prof, d)
+        if not isinstance(n, dict):
+            raise ValueError("Un noeud doit etre un dictionnaire")
+        cles = [c for c in ("gains", "sous_jeu", "actions") if c in n]
+        if len(cles) != 1:
+            raise ValueError("Un noeud doit contenir exactement une des cles : gains, sous_jeu, actions")
+        if "gains" in n:
+            g = n["gains"]
+            if not (isinstance(g, (list, tuple)) and len(g) == 2
+                    and all(isinstance(x, numbers.Real) and not isinstance(x, bool)
+                            and math.isfinite(x) for x in g)):
+                raise ValueError(f"gains invalides : {g!r} (deux nombres finis attendus)")
+            feuilles += 1
+        elif "sous_jeu" in n:
+            sj = n["sous_jeu"]
+            if not (isinstance(sj, dict) and "A" in sj and "B" in sj):
+                raise ValueError("sous_jeu doit contenir les matrices A et B")
+            formes = []
+            for cle in ("A", "B"):
+                M = sj[cle]
+                if not (isinstance(M, (list, tuple)) and M and all(
+                        isinstance(l, (list, tuple)) and len(l) == len(M[0]) and len(l) > 0
+                        and all(isinstance(x, numbers.Real) and math.isfinite(x) for x in l)
+                        for l in M)):
+                    raise ValueError(f"matrice {cle} invalide (rectangulaire, non vide, numerique)")
+                formes.append((len(M), len(M[0])))
+            if formes[0] != formes[1]:
+                raise ValueError("A et B doivent avoir la meme forme")
+            feuilles += 1
+        else:
+            if n.get("joueur") not in (0, 1) or isinstance(n.get("joueur"), bool):
+                raise ValueError("joueur doit valoir 0 ou 1")
+            acts = n["actions"]
+            if not isinstance(acts, dict) or not acts:
+                raise ValueError("actions doit etre un dictionnaire non vide")
+            for nom, sous in acts.items():
+                if not isinstance(nom, str) or not nom or "/" in nom:
+                    raise ValueError(f"nom d'action invalide : {nom!r} (chaine non vide sans '/')")
+                pile.append((sous, d + 1))
+    return {"noeuds": nb, "feuilles": feuilles, "profondeur": prof}
+
+
 def _options(noeud, id_, tous, prefere, max_plans):
     """Liste de (gains, plan) : un element par plan optimal (tous=True) ou un seul."""
     if _est_feuille(noeud):
@@ -212,6 +275,7 @@ def chemin_joue(noeud, plan):
 
 def backward_induction(noeud):
     """Version du cours : un seul plan (premiere action gardee en cas d'egalite)."""
+    valider_arbre(noeud)
     gains, plan = _options(noeud, RACINE, False, None, 1)[0]
     return {"gains": list(gains), "plan": _json(plan), "chemin": chemin_joue(noeud, plan)}
 
@@ -222,6 +286,7 @@ def backward_induction_tous(noeud, prefere=None, max_plans=1000):
     prefere   : liste d'actions departageant les egalites (ex. ["Accepter"]) ;
     max_plans : plafond contre l'explosion combinatoire.
     Chaque plan contient l'action a chaque noeud, hors chemin joue compris."""
+    valider_arbre(noeud)
     opts = _options(noeud, RACINE, True, prefere, max_plans)
     if len(opts) > max_plans:
         raise ValueError(f"Plus de {max_plans} plans optimaux")
