@@ -100,7 +100,7 @@ def _valider_arbre(noeud, chemin: str = "racine", profondeur: int = 0, compteur=
             raise ValueError(f"{chemin} : A et B doivent avoir la meme forme")
     else:                                                     # noeud de decision
         j = noeud.get("joueur")
-        if isinstance(j, bool) or j not in (0, 1):
+        if type(j) is not int or j not in (0, 1):
             raise ValueError(f"{chemin} : 'joueur' doit valoir 0 ou 1 (recu : {j!r})")
         actions = noeud.get("actions")
         if not isinstance(actions, dict) or not actions:
@@ -204,24 +204,87 @@ TOOLS_PAR_NOM = {t.name: t for t in TOOLS}
 
 
 SYSTEM_PROMPT = (
-    "Tu es un assistant de theorie des jeux. Pour resoudre un jeu sequentiel, "
-    "tu DOIS appeler l'outil resoudre_arbre (jamais de calcul de tete). "
-    "Si le jeu a un nom connu (jeu_entree, ultimatum, mille_pattes), passe seulement nom_jeu, "
-    "sans recopier l'arbre ; pour mille_pattes, donne aussi n_etapes. "
-    "Pour un duopole de Stackelberg, appelle l'outil stackelberg. "
-    "Reponds ensuite en francais : equilibre (gains) et chemin joue."
+    "Tu es un assistant de theorie des jeux. REGLE ABSOLUE : tu ne calcules jamais un equilibre "
+    "toi-meme ; tu DOIS appeler un outil avant de repondre. "
+    "Pour un jeu sequentiel (jeu d'entree, ultimatum, mille-pattes ou arbre donne), appelle "
+    "resoudre_arbre : si le jeu a un nom connu (jeu_entree, ultimatum, mille_pattes), passe "
+    "seulement nom_jeu, sans recopier l'arbre ; pour mille_pattes, donne aussi n_etapes. "
+    "Pour un duopole de Stackelberg, appelle stackelberg(a, b, c). "
+    "Quand l'outil a repondu, reponds en francais : equilibre (gains) et chemin joue, "
+    "en reprenant uniquement les valeurs renvoyees par l'outil."
 )
 
+RAPPEL_OUTIL = (
+    "Tu n'as appele aucun outil. Tu dois appeler resoudre_arbre ou stackelberg "
+    "avant de repondre : n'invente aucun resultat."
+)
 
-def lancer_agent(question: str, llm=None, max_tours: int = 4, verbose: bool = False) -> str:
-    """Boucle simple : le modele appelle les outils jusqu'a donner sa reponse finale."""
-    llm_outils = (llm or get_llm()).bind_tools(TOOLS)
+ETIQUETTE_SCRIPTE = "[scripte]"   # toute sortie du faux modele porte cette etiquette (regle n3)
+
+
+# ----------------------------------------------------------------------------
+# 3. Agent : boucle d'appel d'outils (modele reel ou faux modele)
+# ----------------------------------------------------------------------------
+class FauxModele:
+    """Faux modele SCRIPTE (sans Ollama) pour tester l'agent hors ligne.
+
+    appels : liste d'appels d'outils emis au premier tour, ex.
+             [{"name": "resoudre_arbre", "args": {"nom_jeu": "jeu_entree"}}].
+             Liste vide : le faux modele ne demande jamais d'outil (test du rappel).
+    Apres les resultats d'outils, il repond par un texte qui commence par l'etiquette
+    "[scripte]" : on ne confond ainsi jamais une sortie scriptee avec celle d'un vrai LLM.
+    """
+    scripte = True
+
+    def __init__(self, appels=None):
+        self.appels = list(appels or [])
+        self.nb_invocations = 0
+
+    def bind_tools(self, tools):
+        return self          # meme interface qu'un modele LangChain
+
+    def invoke(self, messages):
+        from langchain_core.messages import AIMessage
+        self.nb_invocations += 1
+        deja_repondu = any(isinstance(m, ToolMessage) for m in messages)
+        if self.appels and not deja_repondu:
+            calls = [{"name": a["name"], "args": a["args"], "id": f"scripte_{i}"}
+                     for i, a in enumerate(self.appels)]
+            return AIMessage(content="", tool_calls=calls)
+        resultats = [m.content for m in messages if isinstance(m, ToolMessage)]
+        if resultats:
+            return AIMessage(content=f"{ETIQUETTE_SCRIPTE} Resultat de l'outil : {resultats[-1]}")
+        return AIMessage(content=f"{ETIQUETTE_SCRIPTE} Reponse sans appel d'outil.")
+
+
+def executer_agent(question: str, llm=None, max_tours: int = 4, verbose: bool = False,
+                   exiger_outil: bool = True, max_rappels: int = 2) -> dict:
+    """Boucle simple : le modele appelle les outils jusqu'a donner sa reponse finale.
+
+    exiger_outil : si le modele repond sans avoir appele d'outil, on le rappelle a l'ordre
+                   (au plus max_rappels fois) au lieu d'accepter une reponse inventee.
+    Retourne {"reponse", "appels": [{"nom", "args", "resultat"}], "tours", "rappels",
+              "scripte", "outil_appele"} pour que les tests puissent verifier les appels.
+    """
+    llm = llm or get_llm()
+    llm_outils = llm.bind_tools(TOOLS)
+    scripte = bool(getattr(llm, "scripte", False))
     messages = [SystemMessage(SYSTEM_PROMPT), HumanMessage(question)]
-    reponse = None
+    appels, rappels, tours, reponse = [], 0, 0, None
     for _ in range(max_tours):
+        tours += 1
         reponse = llm_outils.invoke(messages)
         messages.append(reponse)
+        if verbose:
+            print("[modele scripte]" if scripte else "[modele]",
+                  reponse.content or "(appel d'outil)")
         if not reponse.tool_calls:
+            if exiger_outil and not appels and rappels < max_rappels:
+                rappels += 1
+                if verbose:
+                    print("[rappel] aucun outil appele, on relance le modele")
+                messages.append(HumanMessage(RAPPEL_OUTIL))
+                continue
             break
         for appel in reponse.tool_calls:
             if verbose:
@@ -233,16 +296,45 @@ def lancer_agent(question: str, llm=None, max_tours: int = 4, verbose: bool = Fa
                 sortie = _erreur(f"appel d'outil invalide : {e}")
             if verbose:
                 print("[resultat]", sortie)
+            appels.append({"nom": appel["name"], "args": appel["args"], "resultat": sortie})
             messages.append(ToolMessage(content=sortie, tool_call_id=appel["id"]))
-    return reponse.content
+    return {"reponse": reponse.content if reponse is not None else "", "appels": appels,
+            "tours": tours, "rappels": rappels, "scripte": scripte,
+            "outil_appele": bool(appels)}
+
+
+def lancer_agent(question: str, llm=None, max_tours: int = 4, verbose: bool = False) -> str:
+    """Version simple : renvoie seulement le texte de la reponse finale."""
+    return executer_agent(question, llm, max_tours, verbose)["reponse"]
+
+
+QUESTIONS = {
+    "jeu_entree": ("Resous le jeu d'entree (nom_jeu = jeu_entree) : E choisit Entrer ou "
+                   "Rester_dehors ; si E entre, M choisit Accepter ou Combattre. "
+                   "Quel est l'equilibre ?"),
+    "mille_pattes": "Resous le mille-pattes a 5 etapes. Que fait le premier joueur ?",
+    "stackelberg": ("Duopole de Stackelberg avec a = 100, b = 1, c = 10. "
+                    "Quelles quantites choisissent le meneur et le suiveur ?"),
+}
 
 
 def question_jeu_entree() -> str:
-    return ("Resous le jeu d'entree (nom_jeu = jeu_entree) : E choisit Entrer ou Rester_dehors ; "
-            "si E entre, M choisit Accepter ou Combattre. Quel est l'equilibre ?")
+    return QUESTIONS["jeu_entree"]
 
 
-# 4. Demonstration rapide (sans LLM, avec .invoke())
+# Scenarios du faux modele (appels d'outils scriptes) : un par question
+SCENARIOS_SCRIPTES = {
+    "jeu_entree": [{"name": "resoudre_arbre", "args": {"nom_jeu": "jeu_entree"}}],
+    "mille_pattes": [{"name": "resoudre_arbre",
+                      "args": {"nom_jeu": "mille_pattes", "n_etapes": 5}}],
+    "stackelberg": [{"name": "stackelberg", "args": {"a": 100, "b": 1, "c": 10}}],
+}
+
+
+# 4. Demonstration rapide
+#    python agent_tj_sma.py             : outils seuls, avec .invoke() (sans LLM)
+#    python agent_tj_sma.py --scripte   : + agent avec FAUX modele (sans Ollama, "scripte")
+#    python agent_tj_sma.py --llm       : + agent avec Ollama (verbose=True)
 if __name__ == "__main__":
     egalite = {"joueur": 0, "actions": {"G": {"gains": [1, 0]}, "D": {"gains": [1, 5]}}}
     print("jeu d'entree      :", resoudre_arbre.invoke({"nom_jeu": "jeu_entree"}))
@@ -254,5 +346,13 @@ if __name__ == "__main__":
     print("erreur (joueur 3) :", resoudre_arbre.invoke(
         {"arbre_json": json.dumps({"joueur": 3, "actions": {"a": {"gains": [1, 2]}}})}))
 
-    if "--llm" in sys.argv:   # necessite Ollama lance
-        print(lancer_agent(question_jeu_entree(), verbose=True))
+    if "--scripte" in sys.argv:   # sans Ollama : toutes les sorties sont etiquetees "scripte"
+        for nom, scenario in SCENARIOS_SCRIPTES.items():
+            print(f"\n=== agent avec FAUX modele {ETIQUETTE_SCRIPTE} : {nom} ===")
+            res = executer_agent(QUESTIONS[nom], FauxModele(scenario), verbose=True)
+            print("outil appele :", res["outil_appele"], "| tours :", res["tours"])
+
+    if "--llm" in sys.argv:       # necessite Ollama lance
+        for nom in QUESTIONS:
+            print(f"\n=== agent avec Ollama (verbose) : {nom} ===")
+            executer_agent(QUESTIONS[nom], verbose=True)
