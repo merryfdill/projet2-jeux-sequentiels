@@ -1,6 +1,6 @@
 # Gantt réalisé – Projet 2 : Jeux séquentiels (Groupe 2)
 
-Version : réalisée, mise à jour chaque semaine (dernière mise à jour : fin de S4, 13/12/2026). Le plan de départ est dans `gantt_previsionnel.md`.
+Version : réalisée, mise à jour chaque semaine (dernière mise à jour : S5 en cours, 14/12/2026). Le plan de départ est dans `gantt_previsionnel.md`.
 
 Le prof ne fixe pas de séance hebdomadaire : il donne un délai pour chaque étape. Les dates « réalisées » ci-dessous sont donc celles des commits sur le dépôt. Les semaines S5 à S7 sont **replanifiées** (7 jours chacune à partir du 14/12) et seront ajustées aux délais donnés par le prof.
 
@@ -8,7 +8,7 @@ Légende des barres : gris = fait, bleu clair = en cours, bleu = à faire, rouge
 
 ```mermaid
 gantt
-    title Projet 2 - Jeux séquentiels - Planning réalisé (au 13/12/2026, fin S4)
+    title Projet 2 - Jeux séquentiels - Planning réalisé (au 14/12/2026, S5 en cours)
     dateFormat YYYY-MM-DD
     axisFormat %d/%m
     todayMarker off
@@ -40,14 +40,14 @@ gantt
     Finalisation des fonctions pures (Yasmine)         :done, s4b, 2026-12-05, 9d
     Agent avec faux modèle puis Ollama (Zineb)         :done, s4c, 2026-12-05, 9d
     Tests hors ligne et premières expériences (Imane)  :done, s4d, 2026-12-05, 9d
-    Point S4 (Imane)                                   :active, milestone, m4, 2026-12-14, 0d
-    ROTATION DES RÔLES                                 :crit, active, milestone, rot, 2026-12-14, 0d
+    Point S4 (Imane)                                   :done, milestone, m4, 2026-12-14, 0d
+    ROTATION DES RÔLES                                 :crit, done, milestone, rot, 2026-12-14, 0d
 
-    section S5 Expériences (replanifiée)
-    Script experiences et graphiques (Meryem Quant)    :s5a, 2026-12-14, 7d
-    Chaîne ultimatum LLM (Yasmine Dév agent)           :active, s5b, 2026-12-13, 8d
-    10 parties par configuration (Zineb Testeuse)      :s5c, 2026-12-14, 7d
-    Début du rapport (Imane Chef de projet)            :s5d, 2026-12-14, 7d
+    section S5 Expériences
+    Chaîne ultimatum LLM (Yasmine Dév agent)           :done, s5b, 2026-12-13, 1d
+    Script experiences et graphiques (Meryem Quant)    :done, s5a, 2026-12-14, 1d
+    10 parties par configuration (Zineb Testeuse)      :done, s5c, 2026-12-14, 1d
+    Début du rapport et Gantt (Imane Chef de projet)   :done, s5d, 2026-12-14, 1d
     Point S5 (Meryem)                                  :milestone, m5, 2026-12-20, 0d
 
     section S6 Tests et rédaction (replanifiée)
@@ -74,12 +74,12 @@ Source éditable : `docs/gantt_realise.mmd` · Image : `docs/gantt_realise.png`
 | S1 Cadrage et théorie | 15/11 | 12/11 | −3 j | fait | En avance : dépôt, fiche de lecture, Gantt, Ollama et tests livrés le 12/11 |
 | S2 Prototype Python | 22/11 | 19/11 | −3 j | fait | Tâches finies le 19/11 ; point d'avancement S2 déposé le 03/12 (+11 j) |
 | S3 Outils LangChain | 29/11 | 03/12 | +4 j | fait | Pas de séance la semaine du 26/11 ; point S3 déposé le 04/12 |
-| S4 Agent et mi-parcours | 06/12 | 13/12 | +7 j | fait | 4 tâches livrées le 13/12 ; point S4 (Imane) à déposer |
-| S5 Expériences | 13/12 | — | — | en cours | Replanifiée : 14/12 → 20/12 ; chaîne LLM de Yasmine déjà commencée le 13/12 |
+| S4 Agent et mi-parcours | 06/12 | 13/12 | +7 j | fait | 4 tâches livrées le 13/12 ; point S4 présenté par Imane |
+| S5 Expériences | 13/12 | — | — | en cours | Replanifiée : 14/12 → 20/12 ; chaîne LLM (13/12), script et parties (14/12) faits ; début du rapport et Gantt faits (14/12) ; point S5 à présenter |
 | S6 Tests et rédaction | 20/12 | — | — | à faire | Replanifiée : 21/12 → 27/12 |
 | S7 Rapport final et bilan | 27/12 | — | — | à faire | Replanifiée : 28/12 → 03/01 |
 
-**Analyse des écarts.** S1 et S2 ont été terminées en avance. Le décalage commence en S3 (+4 jours), sans séance la semaine du 26/11. Les points d'avancement ont été déposés après les tâches (S2 surtout). S4 a repris après le dépôt du point S3 (04/12) et ses 4 tâches ont été livrées le 13/12 (+7 jours). Pour rattraper une partie du retard, S5 démarre dès le 14/12 (Yasmine a déjà commencé la chaîne LLM le 13/12).
+**Analyse des écarts.** S1 et S2 ont été terminées en avance. Le décalage commence en S3 (+4 jours), sans séance la semaine du 26/11. Les points d'avancement ont été déposés après les tâches (S2 surtout). S4 a repris après le dépôt du point S3 (04/12) et ses 4 tâches ont été livrées le 13/12 (+7 jours). S5 a démarré dès le 13/12 : au 14/12, les quatre tâches sont faites (chaîne LLM, script d'expériences, 10 parties par configuration avec llama3.1 et llama3.2:3b, début du rapport et Gantt) ; il reste le point d'avancement S5. S6 et S7 gardent leurs dates.
 
 ## Tâches (responsable, début, fin réelle, statut)
 
@@ -102,7 +102,11 @@ Source éditable : `docs/gantt_realise.mmd` · Image : `docs/gantt_realise.png`
 | S4 | Finalisation des fonctions pures, graphiques | Yasmine | 05/12 | 13/12 | fait |
 | S4 | Agent (system prompt, faux modèle puis Ollama) | Zineb | 05/12 | 13/12 | fait |
 | S4 | tests/test_hors_ligne.py et premières expériences | Imane | 05/12 | 13/12 | fait |
-| S4 | Point d'avancement S4 | Imane | 13/12 | — | en cours |
+| S4 | Point d'avancement S4 | Imane | 13/12 | 14/12 | fait |
+| S5 | Chaîne ultimatum et jeu d'entrée avec agents LLM | Yasmine | 13/12 | 13/12 | fait |
+| S5 | Script d'expériences et graphiques (src/experiences.py) | Meryem | 14/12 | 14/12 | fait |
+| S5 | 10 parties par configuration, 2 modèles Ollama | Zineb | 14/12 | 14/12 | fait |
+| S5 | Début du rapport et mise à jour du Gantt | Imane | 14/12 | 14/12 | fait |
 
 ## Rotation des rôles (fin de S4)
 
@@ -122,7 +126,7 @@ Source éditable : `docs/gantt_realise.mmd` · Image : `docs/gantt_realise.png`
 | Point d'avancement S1 | 15/11 | 12/11 | Meryem | fait |
 | Point d'avancement S2 | 22/11 | 03/12 | Yasmine | fait (en retard) |
 | Point d'avancement S3 | 29/11 | 04/12 | Zineb | fait (en retard) |
-| Point d'avancement S4 + rotation des rôles | 06/12 | — (attendu le 14/12) | Imane | en cours |
-| Point d'avancement S5 | 13/12 | — | Meryem | à faire |
+| Point d'avancement S4 + rotation des rôles | 06/12 | 14/12 | Imane | fait (en retard) |
+| Point d'avancement S5 | 13/12 | — (prévu le 20/12) | Meryem | à faire |
 | Rapport à 80 % + point S6 | 20/12 | — | Imane / Yasmine | à faire |
 | Remise rapport + code zippé + bilan S7 | 27/12 | — | Imane | à faire |
