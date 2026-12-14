@@ -1,0 +1,5 @@
+modele,personnalite,n,f_accepter,f_combattre,gain_moyen_E,taux_defaut,f_accepter_hors_defaut
+llama3.1,rationnelle,10,0.8,0.2,1.4,0.1,0.8888888888888888
+llama3.1,agressive,10,0.0,1.0,-1.0,0.1,0.0
+llama3.2:3b,rationnelle,10,0.6,0.4,0.8,0.1,0.6666666666666666
+llama3.2:3b,agressive,10,0.4,0.6,0.2,0.4,0.6666666666666666

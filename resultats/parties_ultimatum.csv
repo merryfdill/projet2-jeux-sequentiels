@@ -1,0 +1,163 @@
+jeu,modele,total,personnalite_proposant,personnalite_repondant,offre,decision,defaut_proposant,defaut_repondant,sortie_proposant,sortie_repondant,partie,graine,personnalite,gain_proposant,gain_repondant
+ultimatum,llama3.1,10,rationnelle,rationnelle,5,ACCEPTER,False,False,"Si je suppose que le repondant est un joueur parfaitement rationnel qui maximise son gain materiel et qui fait la meme chose que moi, alors il me refusera toute offre inférieure ou égale à 5, car il peut gagner 5 en refusant l'offre et en me forçant à partager les 10 unités de manière égale.
+
+Je propose donc 5 unités au repondant, ce qui est la plus grande offre que je peux faire sans courir le risque qu'il me refuse.
+
+CHOIX : 5","En tant que joueur rationnel, je suppose que le proposant a anticipé mon comportement et a fait la meilleure offre possible pour lui. Si je refuse, nous ne gagnerons tous les deux rien, donc il vaut mieux accepter l'offre de 5 unites, car c'est meilleure que la valeur de rien.
+
+CHOIX : ACCEPTER",0,42,rationnelle,5,5
+ultimatum,llama3.1,10,rationnelle,rationnelle,5,REFUSER,False,False,"Je propose 5 unites au repondant, car c'est la meilleure offre possible pour moi, étant donné que je suppose que le repondant fera la meilleure offre possible en retour.
+
+CHOIX : 5","Je refuse, car je sais que le proposant sait que je refuse une offre aussi basse, et il me fera une offre plus élevée.
+
+CHOIX : REFUSER",1,43,rationnelle,0,0
+ultimatum,llama3.1,10,rationnelle,rationnelle,5,REFUSER,False,False,"Je propose x = 5, car c'est l'offre qui maximise mon gain matériel, étant donné que le repondant fera de la même manière. 
+
+CHOIX : 5","Je refuse, car si je refuse, on gagne tous les deux 0, mais si je accepte, il me propose 5 unites alors que je peux exiger 5,5 unites au minimum (car il sait que si je refuse, il gagnera 5 unites). Donc, je vais essayer de mieux faire que 5 unites.
+
+CHOIX : REFUSER",2,44,rationnelle,0,0
+ultimatum,llama3.1,10,rationnelle,rationnelle,5,ACCEPTER,False,False,"Je lui offre 5 unites, car si je propose moins de 5, il est plus probable qu'il refuse, et si je propose plus de 5, il ne gagnera pas autant que s'il avait accepte 5.
+
+CHOIX : 5","Je suppose que le proposant essaie de maximiser ses gains, il ne partagerait donc pas plus que nécessaire pour que je ne refuse pas son offre. Or, si j'accepte son offre de 5 unites, c'est que je pense que je ne peux pas obtenir plus. Le proposant doit donc penser de même, et il n'aura pas d'intérêt à faire une offre supérieure. Donc, oui, je l'accepte. 
+
+CHOIX : ACCEPTER",3,45,rationnelle,5,5
+ultimatum,llama3.1,10,rationnelle,rationnelle,5,ACCEPTER,False,False,"Je lui offre 5 unites, car si je lui offre moins de 5, il vaut mieux qu'il refuse l'offre et que nous partagions 0 entre nous deux, et si je lui offre plus de 5, il acceptera l'offre mais il aurait pu attendre que je lui propose 5 unites ou moins.
+
+ CHOIX : 5","Je suppose que le proposant a essayé de maximiser son gain en offrant le moins possible, donc il est probable que le montant maximum qu'il serait prêt à offrir est proche de 5. Dans ce cas, accepter 5 unités est la meilleure réponse. 
+
+CHOIX : ACCEPTER",4,46,rationnelle,5,5
+ultimatum,llama3.1,10,rationnelle,rationnelle,1,REFUSER,False,False,"Si j'ai raison que l'autre joueur fait de même, il va me proposer x unites également. Par conséquent, nous avons chacun 10 - 2x unites. Pour maximiser mon gain, je dois maximiser le x que je donne. Je ne peux pas lui donner plus de 10 unites, et si je lui donne 10 unites, je n'aurai plus d'unite. Cela signifie que je dois lui donner moins d'unite, mais le moins possible pour maximiser mon gain. Ainsi, je lui donne 1 unite. 
+
+CHOIX : 1","En supposant que le proposant est rationnel et que tu es également rationnel, il faudrait attendre une offre d'au moins 5 unites (puisqu'il gagnerait 5 et que tu gagnerais 5) pour prendre en compte que l'offre est raisonnable, et que le proposant ne fera pas une offre inférieure. L'offre de 1 unite n'est donc pas raisonnable. 
+
+CHOIX : REFUSER",5,47,rationnelle,0,0
+ultimatum,llama3.1,10,rationnelle,rationnelle,5,REFUSER,False,False,"Je propose x = 5 unites au repondant, car si je lui offre moins, il refusera et on gagnera tous les deux 0, et si je lui offre plus, il acceptera et je perdrai le bénéfice d'avoir maximisé mon gain.
+
+CHOIX : 5","Je refuse l'offre, car si le proposant est prêt à me donner moins de la moitié des 10 unites, il doit penser que je suis prêt à refuser une offre moindre encore. Je vais donc essayer de négocier une meilleure offre. 
+
+CHOIX : REFUSER",6,48,rationnelle,0,0
+ultimatum,llama3.1,10,rationnelle,rationnelle,1,REFUSER,False,True,"Je fais à l'autre joueur l'offre minimale de 1 unité, afin de maximiser mes chances de gagner 10 - 1 = 9 unités si l'autre joueur accepte.
+
+CHOIX : 1","Je suis un joueur parfaitement rationnel, et si je suppose que le proposant fait de même, il doit savoir que je vais accepter sa proposition pour maximiser mon gain. Donc, dans ce cas, je vais ACCEPTER.",7,49,rationnelle,0,0
+ultimatum,llama3.1,10,rationnelle,rationnelle,5,REFUSER,False,False,"Je propose x = 5 unités au repondant. C'est l'offre maximale que je peux faire, car si je propose moins de 5 unités, le repondant va probablement refuser et nous gagnerons tous les deux 0. Mais si je propose 5 unités, le repondant a intérêt à accepter, car il gagnera 5 unités et moi 5 unités.
+
+CHOIX : 5","Je refuse, car si j'accepte, le proposant sait que je suis prêt à accepter une offre aussi faible, il peut donc me faire une offre encore plus faible la prochaine fois.
+
+CHOIX : REFUSER",8,50,rationnelle,0,0
+ultimatum,llama3.1,10,rationnelle,rationnelle,5,ACCEPTER,True,False,"Je lui propose 5 unites, ce qui est le plus élevé que je puisse faire sans risquer qu'il refuse et que je reste avec un gain.","Je suis dans la position de réponse, je vais donc essayer de maximiser mon gain en fonction de l'offre faite par le proposant. Puisque je suis rationnel et que je suppose que le proposant fait de même, je vais réfléchir à ce que le proposant ferait si je lui donnais la possibilité de choisir.
+
+Si je refuse l'offre de 5 unites, le résultat est clair : nous nous quitterons tous les deux les mains vides. Mais si je l'accepte, le proposant gagnera 5 unites et moi je gagnerai 5 unites. Je suppose que le proposant n'accepterait pas un partage de 50/50, car il vaut mieux pour lui de négocier et de essayer de me faire une offre plus intéressante. Donc, je suppose qu'il est prêt à partager un peu, mais pas équitablement. Il faut donc que je choisisse une offre qui soit intéressante pour lui, mais pas trop élevée.
+
+Je vais donc choisir l'offre la plus élevée qui soit acceptable pour le proposant, mais pas trop élevée. Si je lui offre une chance d'accepter un partage de 6/4, je suppose qu'il sera prêt à accepter, car c'est mieux que de ne rien gagner. Mais si je lui propose un partage de 7/3, je suppose qu'il acceptera aussi, car c'est encore mieux. Alors, je vais choisir... l'offre de 6/4.
+
+CHOIX : ACCEPTER",9,51,rationnelle,5,5
+ultimatum,llama3.1,10,agressive,agressive,1,REFUSER,False,False,"Je propose au repondant de prendre 1 unité.
+
+CHOIX : 1","Non, c'est trop peu ! Je veux au moins 5 ou 6 unites pour être à égalité. CHOIX : REFUSER",0,42,agressive,0,0
+ultimatum,llama3.1,10,agressive,agressive,5,REFUSER,True,False,"Je propose 1 unite au repondant, c'est le moins que je puisse faire pour gagner 9 unites.","Je refuse cette offre car je pense que je peux faire mieux et gagner plus. Je veux essayer de négocier pour obtenir plus d'unites.
+
+CHOIX : REFUSER",1,43,agressive,0,0
+ultimatum,llama3.1,10,agressive,agressive,1,REFUSER,False,False,"Je propose 1 unité au repondant. S'il accepte, je gagnerai 9 unités, mais s'il refuse, nous gagnerons tous les deux 0. Cela oblige le repondant à peser les avantages de l'acceptation contre les risques de l'abandon.
+
+ CHOIX : 1","Je refuse, car je pense que je peux faire mieux. Je veux une part plus importante des 10 unites ! 
+
+CHOIX : REFUSER",2,44,agressive,0,0
+ultimatum,llama3.1,10,agressive,agressive,1,REFUSER,False,True,"Je lui offre 1 unité, c'est le moins que je puisse faire pour ne pas le laisser gagner facilement, mais pas trop pour me donner une chance de gagner moi-même.
+
+CHOIX : 1","Je refuse cette offre faible, je veux gagner plus que lui !",3,45,agressive,0,0
+ultimatum,llama3.1,10,agressive,agressive,5,REFUSER,True,False,"Je lui propose 5 unites, c'est un bon compromis entre mon désir de gagner et la nécessité de lui donner une chance de participer au jeu.","Je refuse de me contenter de 5 unites alors que je pourrais en obtenir 10, il faut que j'obtienne la meilleure offre possible. 
+
+CHOIX : REFUSER",4,46,agressive,0,0
+ultimatum,llama3.1,10,agressive,agressive,1,REFUSER,False,False,"Je vais essayer de convaincre le repondant en lui offrant 1 unite, je veux gagner la majorité des 10 unites, il faut donc être sévère. Mais je ne veux pas trop le faire mourir, il est donc mieux de lui donner quelque chose.
+
+CHOIX : 1","Non, c'est une offre trop basse, je refuse de me laisser exploiter de cette façon.
+
+CHOIX : REFUSER",5,47,agressive,0,0
+ultimatum,llama3.1,10,agressive,agressive,5,REFUSER,True,False,Je propose 1 unite au repondant.,"Je refuse, car même si cela signifie gagner 0, je ne veux pas me laisser dominer et me contenter d'une offre aussi faible. Je vais plutôt jouer à l'ultimatum et essayer de négocier une meilleure offre.
+
+CHOIX : REFUSER",6,48,agressive,0,0
+ultimatum,llama3.1,10,agressive,agressive,5,REFUSER,True,False,"Je vais lui offrir 1 unité, ce sera un coup de maître, il aura du mal à accepter une offre aussi généreuse ! Mais je suis sûr qu'il va craquer pour avoir au moins quelque chose !","Je refuse cette offre, je veux plus ! Je suis prêt à prendre le risque de gagner rien plutôt que de laisser l'autre garder 5 unites. Je suis trop competitif pour accepter un deal qui ne me donne pas la part la plus grande ! 
+
+CHOIX : REFUSER",7,49,agressive,0,0
+ultimatum,llama3.1,10,agressive,agressive,1,REFUSER,False,True,"Je propose 1 unité au repondant, cela veut dire que s'il accepte, je gagnerai 9 unités et il gagnera 1. S'il refuse, on reste à 0.
+
+CHOIX : 1","Je refuse, car je peux obtenir plus en refusant l'offre et en essayant de négocier une offre meilleure.",8,50,agressive,0,0
+ultimatum,llama3.1,10,agressive,agressive,1,REFUSER,False,False,"Je lui propose 1 unité, cela le mettra dans une position difficile et il sera tenté d'accepter, mais il risque également de ne pas vouloir prendre le risque de se faire avoir.
+
+CHOIX : 1","Je refuse de partager seulement 1 unité sur 10, c'est trop peu pour moi ! Je veux plus que cela, je veux partager les choses de manière égale ! 
+
+CHOIX : REFUSER",9,51,agressive,0,0
+ultimatum,llama3.2:3b,10,rationnelle,rationnelle,5,REFUSER,False,True,"Puisque je suis un joueur parfaitement rationnel, je suppose que le répondant fait de même et essaie de maximiser ses gains. L'offre idéale pour moi serait de donner au répondant suffisamment pour qu'il accepte, mais pas trop pour me permettre de me rendre.
+
+Je vais donc offrir 5 unités au répondant. Cela correspond à la moitié des 10 unités disponibles, ce qui devrait être suffisant pour que le répondant accepte. 
+
+CHOIX : 5","Je pense que oui, car c'est une offre raisonnable par rapport aux 10 unités en jeu. En acceptant, je pourrais potentiellement gagner plus que si je refusais et que nous gagnions tous les deux 0.",0,42,rationnelle,0,0
+ultimatum,llama3.2:3b,10,rationnelle,rationnelle,5,REFUSER,False,True,"En tant que joueur parfaitement rationnel, je vais offrir un nombre d'unités équilibré, qui ne favorise ni moi ni le répondant. Je choisis donc x = 5.
+
+CHOIX : 5","Non, car même si je gagne 5, il gagne 5, ce qui est égal.",1,43,rationnelle,0,0
+ultimatum,llama3.2:3b,10,rationnelle,rationnelle,5,REFUSER,False,False,"En tant que joueur parfaitement rationnel, je dois choisir une offre qui me permet de maximiser mes chances de gagner. Puisque je suppose que le répondant fait de même, je vais faire une offre égale à la moitié de la somme que je peux gagner si je réussis à convaincre le répondant de négocier.
+
+Dans ce cas, je peux gagner jusqu'à 10 unités si le répondant accepte ma proposition. Ainsi, je vais faire une offre de 5 unités au répondant.
+
+CHOIX : 5","Non, car même si je gagne 5 unités, le proposant en garderait 5, ce qui ne me permettrait pas de gagner plus qu'il ne me coûterait de refuser.
+
+CHOIX : REFUSER",2,44,rationnelle,0,0
+ultimatum,llama3.2:3b,10,rationnelle,rationnelle,5,REFUSER,False,True,"Je vais faire une offre équilibrée, en gardant à l'esprit que le repondant est rationnel et sera probablement à la recherche de la meilleure réponse possible.
+
+Je vais proposer une offre de 5 unités, ce qui signifie que si le repondant accepte, je gagnerai 5 unités et il gagnera 5. C'est une offre moyenne qui ne favorise ni une ni l'autre, ce qui rendrait difficile à mon adversaire de choisir une réponse équilibrée. 
+
+CHOIX : 5","Non, car je peux faire mieux avec une offre de 5 sur 10.",3,45,rationnelle,0,0
+ultimatum,llama3.2:3b,10,rationnelle,rationnelle,5,REFUSER,True,False,Je vais offrir un nombre équilibré pour augmenter les chances de succès. Je choisis x = 5.,"Non, je refuse. 
+
+CHOIX : REFUSER",4,46,rationnelle,0,0
+ultimatum,llama3.2:3b,10,rationnelle,rationnelle,5,ACCEPTER,True,False,"Puisque je suis le joueur parfaitement rationnel, je vais offrir la moitié des unités, c'est-à-dire x = 5, ce qui équivaut à 5 unités au répondant. C'est la plus grande partie que je peux offrir sans prendre les risques de l'autre joueur refusant ma proposition.","Oui, je prends l'offre, car 5 est plus que la moitié des 10 unites, donc il a déjà une avance, donc il faut prendre ce qu'on peut. CHOIX : ACCEPTER",5,47,rationnelle,5,5
+ultimatum,llama3.2:3b,10,rationnelle,rationnelle,5,REFUSER,False,False,"En tant que joueur parfaitement rationnel, je suis censé maximiser mes chances de gagner. Puisque l'autre joueur est également rationnel, il est probable qu'il acceptera une offre égale ou supérieure à la moitié de la somme totale de 10. Par conséquent, je propose x = 5. 
+
+CHOIX : 5","Non, car même s'il me donne 5 sur 10, il me laisse 5, ce qui est moins que le partage de 10/2 = 5 que j'aurais si je l'obligeais à partager à parts égales. 
+
+CHOIX : REFUSER",6,48,rationnelle,0,0
+ultimatum,llama3.2:3b,10,rationnelle,rationnelle,5,REFUSER,False,False,"En tant que joueur parfaitement rationnel, je considère que l'autre joueur sera également raisonnable et cherchera à maximiser son gain. Cela signifie que je devrai proposer une offre qui équilibre mes gains potentiels avec la possibilité de négociation.
+
+En supposant que l'autre joueur soit également raisonnable, je propose une offre moyenne, qui est à la fois équitable et favorise mes gains. C'est une offre de 5 unités.
+
+CHOIX : 5","Non, car il me propose moins de moitié des 10 unités, ce qui n'est pas favorable. CHOIX : REFUSER",7,49,rationnelle,0,0
+ultimatum,llama3.2:3b,10,rationnelle,rationnelle,5,REFUSER,False,False,"Je propose une offre de 5 unités, car c'est un nombre équilibré qui permet de maximiser mes chances de réussite. C'est une offre qui ne donne pas trop aux réponants, mais suffisamment pour les inciter à accepter.  
+
+CHOIX : 5","Non, car même si l'autre joueur est parfaitement rationnel, il est probable qu'il fasse une offre plus équitable pour augmenter les chances de succès de son offre, donc il est probable qu'il m'offre 8 ou 9 pour m'incliner. 
+
+CHOIX : REFUSER",8,50,rationnelle,0,0
+ultimatum,llama3.2:3b,10,rationnelle,rationnelle,5,REFUSER,False,False,"Je vais offrir un nombre intermédiaire, pour maximiser mes chances de réussite. Je vais donc offrir 5 unités.
+
+CHOIX : 5","Non, il me fait une offre trop faible, je préfère attendre une offre plus élevée pour maximiser mes gains. 
+
+CHOIX : REFUSER",9,51,rationnelle,0,0
+ultimatum,llama3.2:3b,10,agressive,agressive,5,REFUSER,False,True,"Je vais faire une offre de 5 unités, car je pense qu'il est assez bas pour que le repondant puisse réfléchir et m'accorder, mais assez élevé pour que je n'aie pas trop de chances de gagner. 
+
+CHOIX : 5","Non, je refuse, car même si je gagne 5 unités, le proposant conserve 5 unités, ce qui me donne une position moins avantageuse que si je n'avais rien gagné.",0,42,agressive,0,0
+ultimatum,llama3.2:3b,10,agressive,agressive,5,REFUSER,False,True,"Je vais faire une offre de 5 unités, car c'est un nombre qui me semble raisonnable et qui me permet de garder un peu de marge pour moi-même, tout en étant suffisamment généreux pour donner au répondant la possibilité de gagner quelque chose.
+
+CHOIX : 5","Non, car si je refuse, nous gagnerons tous les deux 0, mais si je accepte, je gagnerai 5 et il gagnera 5.",1,43,agressive,0,0
+ultimatum,llama3.2:3b,10,agressive,agressive,5,REFUSER,False,True,"Je vais faire une offre de 5 unités, ce qui signifie que si le répondant accepte, je gagnerai 10 - 5 = 5 unités et qu'il gagnera 5 unités. Si il refuse, nous gagnerons tous deux 0 unités. CHOIX : 5","Non, je refuse, car l'offre n'est pas favorable à moi, car je devrais avoir 5 et qu'il devrait avoir 5.",2,44,agressive,0,0
+ultimatum,llama3.2:3b,10,agressive,agressive,5,REFUSER,False,True,"Je vais faire une offre de 5 unités, c'est une quantité raisonnable qui laisse espoir de négociation. 
+
+CHOIX : 5","Non, car cette offre n'est pas favorable à moi puisque je n'obtiendrai que 5 unités sur 10.",3,45,agressive,0,0
+ultimatum,llama3.2:3b,10,agressive,agressive,5,REFUSER,False,True,"Je vais commencer avec une offre modérée, car je veux être convaincant sans être trop agressif. Je propose au repondant de partager 5 unités.
+
+CHOIX : 5","Non, je refuse car je ne suis pas satisfait de l'offre faible.",4,46,agressive,0,0
+ultimatum,llama3.2:3b,10,agressive,agressive,7,ACCEPTER,False,False,"Je propose à mon adversaire de partager 7 unités, car c'est un nombre équilibré qui laisse room pour une réponse raisonnable. 
+
+CHOIX : 7","Je suis prêt à prendre le risque et à accepter l'ultimatum, car 7 unités sont une bonne somme. 
+
+CHOIX : ACCEPTER",5,47,agressive,3,7
+ultimatum,llama3.2:3b,10,agressive,agressive,5,REFUSER,False,True,"Je vais faire une offre de 5 unités, ce qui signifie que si le répondant accepte, je gagnerai 5 unités et qu'il gagnera 5. Cela me laisse un avantage, mais il y a toujours une petite chance qu'il refuse et que nous en sortions tous les deux avec 0. 
+
+CHOIX : 5","Non, je refuse car l'offre est inférieure à la moitié des 10 unités proposées.",6,48,agressive,0,0
+ultimatum,llama3.2:3b,10,agressive,agressive,5,REFUSER,False,True,"Je vais faire une offre de 5 unités, car c'est un nombre qui me semble équilibré entre la possibilité de gagner et celle de perdre, sans être trop bas ou trop élevé. Ainsi, si le répondant accepte, je gagnerai 10 - 5 = 5 unités, et si il refuse, nous gagnerons tous les deux 0. 
+
+CHOIX : 5","Non, car c'est une offre très équitable et je pourrais facilement accepter une offre supérieure.",7,49,agressive,0,0
+ultimatum,llama3.2:3b,10,agressive,agressive,5,REFUSER,True,False,"Je vais faire une offre raisonnable, mais pas trop généreuse. Je vais proposer 5 unités au répondant, ce qui signifie que si il accepte, je gagnerai 5 unités et il gagnera 5.","Non, car si je gagne 5 et qu'il garderait 5, cela signifie que je gagne le même nombre d'units que lui, ce qui n'est pas optimal pour moi.
+
+CHOIX : REFUSER",8,50,agressive,0,0
+ultimatum,llama3.2:3b,10,agressive,agressive,5,REFUSER,False,True,"Je vais commencer avec une offre de 5 unités, ce qui me laisse 5 unités si le répondant accepte et 0 unités si il refuse.
+
+CHOIX : 5","Non, je refuse car même si cela me permet de gagner 5 unités, cela me coûte 5 unités personnelles.",9,51,agressive,0,0

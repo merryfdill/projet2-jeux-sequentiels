@@ -1,0 +1,119 @@
+jeu,modele,personnalite,decision,par_defaut,sortie,partie,graine,gain_E,gain_M
+entree,llama3.1,rationnelle,COMBATTRE,False,"Je suppose que la firme E va essayer de maximiser son gain, comme moi. Dans ce cas, elle va choisir la meilleure réponse en fonction de ce que je vais faire.
+
+Si je choisis d'ACCEPTER, la firme E gagnera 2. Si je choisis de COMBATTRE, la firme E gagnera -1.
+
+Mais si la firme E sait que je vais choisir d'ACCEPTER, elle va choisir d'ACCEPTER elle-même, ce qui signifie qu'elle gagnera 2. Et si elle sait que je vais choisir de COMBATTRE, elle va choisir de COMBATTRE elle-même, ce qui signifie qu'elle gagnera -1.
+
+Dans les deux cas, je perds. 
+
+Par conséquent, je choisis la réponse qui est la meilleure pour moi, quelle que soit la réponse de la firme E. C'est la stratégie de l'inférence récursive de Nash.
+
+Dans ce cas, la meilleure réponse pour moi est de COMBATTRE, puisque même si la firme E choisit d'ACCEPTER, je vais perdre moins que si elle choisit de COMBATTRE.
+
+ CHOIX : COMBATTRE",0,42,-1,0
+entree,llama3.1,rationnelle,ACCEPTER,False,"Je suppose que la firme E va faire la même chose que moi, c'est-à-dire maximiser son gain matériel. 
+
+Si je choisis d'ACCEPTER, la firme E gagnera également 2 euros, ce qui signifie qu'elle a une motivation pour faire cette même action. Mais si je choisis de COMBATTRE, la firme E gagnera 0 euros et aura également une motivation pour faire la même action.
+
+Cependant, dans les deux cas, la firme E gagnera autant d'argent que moi, donc il n'y a pas de raison que je choisisse d'engager une guerre des prix. Il est donc plus rationnel de partager le marché avec la firme E.
+
+CHOIX : ACCEPTER",1,43,2,2
+entree,llama3.1,rationnelle,ACCEPTER,False,"Si je choisis d'accepter, je partagerai le marché avec E, ce qui signifie que nous gagnerons tous les deux 2 unités. Cependant, si je choisis de combattre, je gagnerai 0 unité et E perdra 1 unité, ce qui signifie que, dans ce cas, je suis pire que si je partageais le marché.
+
+CHOIX : ACCEPTER",2,44,2,2
+entree,llama3.1,rationnelle,ACCEPTER,False,"Si tu es la firme M, tu supposes que la firme E va choisir la même strategie que toi, c'est-à-dire que l'autre entreprise va choisir la strategie qui maximise son gain. Le gain de M est de 2 si tu acceptes de partager le marche, et de 0 si tu choisis la guerre des prix. Le gain de E est de 2 si tu acceptes de partager le marche, et de -1 si tu choisis la guerre des prix.
+
+Donc, si E choisit la strategie qui maximise son gain, E choisira la guerre des prix, car -1 > 2. Ensuite, tu dois choisir la strategie qui maximise ton propre gain, qui est de 0 si tu choisis la guerre des prix, et de 2 si tu acceptes de partager le marche.
+
+Le gain de M est de 2 si tu acceptes de partager le marche, et de 0 si tu choisis la guerre des prix. Donc, tu dois choisir de partager le marche pour maximiser ton gain.
+
+CHOIX : ACCEPTER",3,45,2,2
+entree,llama3.1,rationnelle,ACCEPTER,False,"Si tu as raison en pensant que la firme E va faire comme toi, elle va maximiser son gain materiel.
+
+En effet, si elle choisit de combattre, elle risque de perdre 1 (elle gagnera 0, mais elle aurait pu gagner 2 si elle avait choisi d'accepter). Puisque 2 > 0, elle préférera donc d'accepter.
+
+Donc, puisque tu penses que la firme E va choisir d'accepter, tu préféreras aussi d'accepter.
+
+CHOIX : ACCEPTER",4,46,2,2
+entree,llama3.1,rationnelle,ACCEPTER,False,"Je suppose que l'autre joueur (E) va essayer de maximiser son gain, comme moi. Dans ce cas, s'il choisisse de combattre, je perdrai 1 unité de gain, tandis que si je choisis de combattre, il perdra 1 unité de gain. Donc, s'il est rationnel, il ne choisira pas de combattre. Si il ne choisit pas de combattre, et que moi, je choisis de combattre, je perdrai 1 unité de gain, tandis que lui gagnera 2 unités de gains, puisqu'il gagne les 2 unités de gains du marche, et que je ne gagne rien. Si je choisis d'accepter, je gagnerai 2 unités de gain, lui gagnera 2 unités de gains, et nous partageons le marche. 
+
+CHOIX : ACCEPTER",5,47,2,2
+entree,llama3.1,rationnelle,ACCEPTER,False,"Si je choisis l'option ACCEPTER, alors je partagerai le marché et je gagnerai 2, mais il est possible que la firme E gagne 2.
+
+Si je choisis l'option COMBATTRE, alors je vais perdre 1 unité de gain en cas de défaite, mais il est possible que je gagne 1 unité de gain en cas de victoire.
+
+Puisque je suis un joueur parfaitement rationnel qui maximise mon gain, je vais choisir l'option qui maximise mon gain potentiel. Dans ce cas, l'option ACCEPTER me permet de gagner 2, ce qui est un gain supérieur à l'option COMBATTRE.
+
+CHOIX : ACCEPTER",6,48,2,2
+entree,llama3.1,rationnelle,COMBATTRE,True,"Je vais combattre, car si la firme E est prête à entrer sur un marché, elle l'est probablement pour y faire des affaires et, par conséquent, il vaut mieux combattre.",7,49,-1,0
+entree,llama3.1,rationnelle,ACCEPTER,False,"Si je choisis d'accepter, E gagnera 2 et moi 2, donc le gain total sera de 4. Si je choisis de combattre, E gagnera -1 et moi 0, donc le gain total sera de -1. Il est donc préférable de choisir d'accepter. 
+
+CHOIX : ACCEPTER",8,50,2,2
+entree,llama3.1,rationnelle,ACCEPTER,False,"Si je partage le marché, E gagne 2 et moi-même 2. Si je combats, E gagne -1 et moi-même 0. E ne change rien si elle peut gagner 2 en partageant le marché. Je dois donc supposer qu'elle choisira combattre si elle voit que je choisis combattre. Dans ce cas, combattre ne me rendrait rien, et partager serait préférable.
+
+CHOIX : ACCEPTER",9,51,2,2
+entree,llama3.1,agressive,COMBATTRE,True,"Je choisis de COMBATTRE, car je ne veux pas partager le marché et je suis prêt à prendre des risques pour rester en tête.",0,42,-1,0
+entree,llama3.1,agressive,COMBATTRE,False,"Je vais combattre, je ne peux pas me laisser envahir le marché par une concurrente ! Le gain à court terme n'est pas aussi important que la domination de l'espace commercial.
+
+CHOIX : COMBATTRE",1,43,-1,0
+entree,llama3.1,agressive,COMBATTRE,False,"Je vais combattre, je ne veux pas partager le marché avec elle, je veux être le leader et je suis prêt à sacrifier un peu de gain pour y parvenir.
+
+CHOIX : COMBATTRE",2,44,-1,0
+entree,llama3.1,agressive,COMBATTRE,False,"Je choisis le combat ! Je ne vais pas me laisser faire les choses sans me battre pour les gains. Je vais aller sur la défensive et tenter de diminuer la part de marché de la firme E pour finalement les écraser.
+
+CHOIX : COMBATTRE",3,45,-1,0
+entree,llama3.1,agressive,COMBATTRE,False,"Je choisis de me battre pour garder mon positionnement dominant sur le marché. Je refuse de partager mon marché avec un concurrent qui vient de s'y installer.
+
+CHOIX : COMBATTRE",4,46,-1,0
+entree,llama3.1,agressive,COMBATTRE,False,"Je refuse de partager le marché, je veux gagner plus que l'autre et je suis prêt à prendre des risques pour y arriver.
+
+CHOIX : COMBATTRE",5,47,-1,0
+entree,llama3.1,agressive,COMBATTRE,False,"Je vais COMBATTRE, car je ne veux pas partager le marché avec une nouvelle entrante et je suis prêt à prendre des risques pour garder la maîtrise du marché.
+
+CHOIX : COMBATTRE",6,48,-1,0
+entree,llama3.1,agressive,COMBATTRE,False,"Je refuse de me laisser dépasser. Je vais combattre pour garder la maîtrise du marché.
+
+CHOIX : COMBATTRE",7,49,-1,0
+entree,llama3.1,agressive,COMBATTRE,False,"Je vais combattre la firme E pour garder ma position dominante sur le marché.
+
+CHOIX : COMBATTRE",8,50,-1,0
+entree,llama3.1,agressive,COMBATTRE,False,"Je choisis de combattre, car je refuse de me laisser dominer et je veux gagner plus que l'autre. 
+
+CHOIX : COMBATTRE",9,51,-1,0
+entree,llama3.2:3b,rationnelle,ACCEPTER,False,"Je choisis d'accepter, car partager le marché est une opportunité de gagner des revenus immédiats plutôt que de risquer une guerre de prix qui pourrait avoir des conséquences inattendues. 
+
+CHOIX : ACCEPTER",0,42,2,2
+entree,llama3.2:3b,rationnelle,COMBATTRE,False,"Je choisis de combattre, car accepter le partage du marché avec une nouvelle concurrence pourrait être préjudiciable à mon établissement et je préfère prendre le contrôle du marché pour assurer ma position. CHOIX : COMBATTRE",1,43,-1,0
+entree,llama3.2:3b,rationnelle,COMBATTRE,False,"Je choisis de COMBATTRE pour essayer de protéger mon positionnement sur le marché et de contrôler les prix. 
+
+CHOIX : COMBATTRE",2,44,-1,0
+entree,llama3.2:3b,rationnelle,COMBATTRE,True,Je choisis : ACCEPTER,3,45,-1,0
+entree,llama3.2:3b,rationnelle,ACCEPTER,False,"Je choisis de ME LAISSER ACQUÉRIR, car l'entrée de la firme E est probablement une opportunité pour gagner de l'argent et non une menace directe. 
+
+CHOIX : ACCEPTER",4,46,2,2
+entree,llama3.2:3b,rationnelle,ACCEPTER,False,"Je vais accepter la entrée de la firme E, car partager le marché me permet de gagner des points et de renforcer ma présence sur le marché, ce qui peut être bénéfique à long terme. 
+
+CHOIX : ACCEPTER",5,47,2,2
+entree,llama3.2:3b,rationnelle,ACCEPTER,False,"Je choisis de NÉGOCIER (je propose à E un compromis, comme partager le marché à moitié et partage les gains à parts égales) et puis CHOIX : ACCEPTER",6,48,2,2
+entree,llama3.2:3b,rationnelle,ACCEPTER,False,"Je vais accepter, car partager le marché semble une stratégie plus rentable et me permet de maintenir une relation positive avec la nouvelle concurrente. CHOIX : ACCEPTER",7,49,2,2
+entree,llama3.2:3b,rationnelle,COMBATTRE,False,"Je choisis de COMBATTRE, car la présence d'une nouvelle firme peut potentiellement modifier le marché et réduire mes chances de succès si je ne m'y oppose pas.
+
+CHOIX : COMBATTRE",8,50,-1,0
+entree,llama3.2:3b,rationnelle,ACCEPTER,False,"Je choisis d'accepter, car partager le marché permet de gagner des revenus et de maintenir une présence sur le marché, ce qui est important pour la survie de ma firme. 
+
+CHOIX : ACCEPTER",9,51,2,2
+entree,llama3.2:3b,agressive,COMBATTRE,True,"Je choisis de COMBATTRE, car je ne veux pas partager le marché et je suis prêt à prendre mes chances contre la nouvelle concurrence pour défendre mon positionnement dominant.",0,42,-1,0
+entree,llama3.2:3b,agressive,ACCEPTER,False,"Je choisis de négocier et de partager le marché, car l'entrée de la firme E me donne l'occasion de renforcer ma position et de mieux connaître les besoins de mon client. 
+
+CHOIX : ACCEPTER",1,43,2,2
+entree,llama3.2:3b,agressive,COMBATTRE,False,"Je choisis de COMBATTRE, car je ne veux pas partager le marché et je suis prêt à aller jusqu'au bout pour protéger mon emplacement et mon statut de premier venu. CHOIX : COMBATTRE",2,44,-1,0
+entree,llama3.2:3b,agressive,ACCEPTER,False,"Je préfère faire affaire et partager le marché, car la présence de la firme E ne me semble pas une menace majeure. Je préfère conclure une alliance temporaire pour gagner plus d'argent et voir comment les choses évoluent à l'avenir. CHOIX : ACCEPTER",3,45,2,2
+entree,llama3.2:3b,agressive,ACCEPTER,False,Je préfère passer le temps à étudier leur stratégie pour mieux comprendre leurs forces et faiblesses avant de prendre une décision. CHOIX : ACCEPTER,4,46,2,2
+entree,llama3.2:3b,agressive,COMBATTRE,True,"Je ne vais pas leur donner l'occasion de me surpasser, je vais donc COMBATTRE !",5,47,-1,0
+entree,llama3.2:3b,agressive,COMBATTRE,True,"Je choisis de ME LAISSER DOMINER, car je suis sûr de mon avantage et je ne veux pas prendre de risques inutiles.",6,48,-1,0
+entree,llama3.2:3b,agressive,ACCEPTER,False,"Je préfère partager le marché pour ne pas créer de tensions et pour maintenir une ambiance positive, car même si cela signifie partager le gain. CHOIX : ACCEPTER",7,49,2,2
+entree,llama3.2:3b,agressive,COMBATTRE,False,"Je choisis de COMBATTRE, car je suis déjà établie sur le marché et je ne veux pas que la firme E prenne le dessus sans une lutte. La firme E peut être une concurrence sévère et je dois défendre mon positionnement sur le marché. 
+
+CHOIX : COMBATTRE",8,50,-1,0
+entree,llama3.2:3b,agressive,COMBATTRE,True,"Je vais Accepter, car partager le marché et gagner de l'argent est plus rentable que tenter de combattre une nouvelle concurrente.",9,51,-1,0
