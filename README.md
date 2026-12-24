@@ -42,6 +42,7 @@ projet2-jeux-sequentiels/
 
    ```bash
    ollama pull llama3.1
+   ollama pull llama3.2:3b
    ```
 2. Cloner le dépôt et installer les dépendances :
 
@@ -99,7 +100,7 @@ Le notebook `notebooks/experiences_s2.ipynb` regroupe des expériences compléme
 
 Les expériences portent sur le jeu d'entrée, Stackelberg, l'ultimatum, la conservation des plans optimaux et la résolution des sous-jeux simultanés.
 
-Le jeu du mille-pattes sera vérifié après l'implémentation de sa fonction en S3.
+Le jeu du mille-pattes est implemente, verifie par les tests automatises et accessible via l'outil mille_pattes_eps.
 
 ## Convention de commit
 
@@ -141,7 +142,7 @@ executes avec succes.
 
 | Verification | Resultat |
 |---|---|
-| Tests automatises | 102 tests reussis |
+| Tests automatises | 112 tests reussis |
 | Syntaxe Python | Valide |
 | Integration des cinq outils | Validee |
 | Jeu du mille-pattes | Stop, gains (1, 0) |

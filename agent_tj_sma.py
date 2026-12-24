@@ -204,20 +204,41 @@ TOOLS = [resoudre_arbre, stackelberg] + OUTILS_PROJET2
 TOOLS_PAR_NOM = {t.name: t for t in TOOLS}
 
 
+
 SYSTEM_PROMPT = (
-    "Tu es un assistant de theorie des jeux. REGLE ABSOLUE : tu ne calcules jamais un equilibre "
-    "toi-meme ; tu DOIS appeler un outil avant de repondre. "
-    "Pour un jeu sequentiel (jeu d'entree, ultimatum, mille-pattes ou arbre donne), appelle "
-    "resoudre_arbre : si le jeu a un nom connu (jeu_entree, ultimatum, mille_pattes), passe "
-    "seulement nom_jeu, sans recopier l'arbre ; pour mille_pattes, donne aussi n_etapes. "
-    "Pour un duopole de Stackelberg, appelle stackelberg(a, b, c). "
-    "Quand l'outil a repondu, reponds en francais : equilibre (gains) et chemin joue, "
-    "en reprenant uniquement les valeurs renvoyees par l'outil."
+    "Tu es un assistant de theorie des jeux. "
+    "REGLE ABSOLUE : tu ne calcules jamais un equilibre toi-meme. "
+    "Tu DOIS appeler un outil avant de repondre. "
+
+    "Utilise les cinq outils suivants selon le jeu : "
+
+    "1. resoudre_arbre : pour les arbres sequentiels "
+    "et le jeu d'entree. Pour un jeu connu, utilise nom_jeu. "
+
+    "2. stackelberg(a, b, c) : pour le duopole de Stackelberg. "
+
+    "3. mille_pattes_eps(n) : pour le jeu du mille-pattes "
+    "a n etapes, avec n compris entre 1 et 200. "
+
+    "4. ultimatum_eps(total, accepte_indifference) : "
+    "pour le jeu de l'ultimatum. "
+    "Utilise true si le repondant accepte l'offre zero, "
+    "false s'il la refuse et null pour tous les equilibres. "
+
+    "5. sous_jeu_nash(A, B) : pour les equilibres "
+    "de Nash purs et mixtes des jeux simultanes. "
+    "A et B doivent avoir les memes dimensions. "
+
+    "Apres l'appel, reponds en francais uniquement "
+    "a partir des resultats renvoyes par l'outil. "
+    "Si l'outil retourne une erreur, explique-la sans inventer."
 )
 
 RAPPEL_OUTIL = (
-    "Tu n'as appele aucun outil. Tu dois appeler resoudre_arbre ou stackelberg "
-    "avant de repondre : n'invente aucun resultat."
+    "Tu n'as appele aucun outil. "
+    "Appelle l'outil adapte : resoudre_arbre, stackelberg, "
+    "mille_pattes_eps, ultimatum_eps ou sous_jeu_nash. "
+    "N'invente aucun resultat."
 )
 
 ETIQUETTE_SCRIPTE = "[scripte]"   # toute sortie du faux modele porte cette etiquette (regle n3)
