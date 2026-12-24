@@ -1,6 +1,6 @@
 # Gantt réalisé – Projet 2 : Jeux séquentiels (Groupe 2)
 
-Version : réalisée, mise à jour chaque semaine (dernière mise à jour : début de S7, 24/12/2026). Le plan de départ est dans `gantt_previsionnel.md`.
+Version : réalisée, mise à jour chaque semaine (dernière mise à jour : fin de S6, 24/12/2026). Le plan de départ est dans `gantt_previsionnel.md`.
 
 Le prof ne fixe pas de séance hebdomadaire : il donne un délai pour chaque étape. Les dates « réalisées » ci-dessous sont donc celles des commits sur le dépôt. Les semaines S5 à S7 sont **replanifiées** (7 jours chacune à partir du 14/12) et seront ajustées aux délais donnés par le prof.
 
@@ -8,7 +8,7 @@ Légende des barres : gris = fait, bleu clair = en cours, bleu = à faire, rouge
 
 ```mermaid
 gantt
-    title Projet 2 - Jeux séquentiels - Planning réalisé (au 24/12/2026, début de S7)
+    title Projet 2 - Jeux séquentiels - Planning réalisé (au 24/12/2026, fin de S6)
     dateFormat YYYY-MM-DD
     axisFormat %d/%m
     todayMarker off
