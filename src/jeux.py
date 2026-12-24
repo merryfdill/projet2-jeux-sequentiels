@@ -316,9 +316,11 @@ def stackelberg_arbre(a, b, c, pas_meneur=5.0, pas_suiveur=2.5, qmax=None):
     return arbre
 
 
-def stackelberg(a, b, c, verifier=True, pas_meneur=5.0, pas_suiveur=2.5):
+def stackelberg(a, b, c, verifier=True, pas_meneur=None, pas_suiveur=None):
     """Formules fermees de Stackelberg (+ verification par induction a rebours sur grille).
-    Demande P = a - b Q, cout marginal c, a > c."""
+    Demande P = a - b Q, cout marginal c, a > c.
+    Par defaut, la grille s'adapte au marche : 18 pas entre 0 et (a-c)/b pour le meneur,
+    et un pas deux fois plus fin pour le suiveur (5 et 2,5 pour a=100, b=1, c=10)."""
     if not (a > c and b > 0):
         raise ValueError("Il faut a > c et b > 0")
     q1 = (a - c) / (2 * b)
@@ -328,6 +330,8 @@ def stackelberg(a, b, c, verifier=True, pas_meneur=5.0, pas_suiveur=2.5):
            "profit_meneur": (a - c) ** 2 / (8 * b),
            "profit_suiveur": (a - c) ** 2 / (16 * b)}
     if verifier:
+        pas_meneur = (a - c) / b / 18 if pas_meneur is None else pas_meneur
+        pas_suiveur = pas_meneur / 2 if pas_suiveur is None else pas_suiveur
         sol = backward_induction(stackelberg_arbre(a, b, c, pas_meneur, pas_suiveur))
         g1, g2 = float(sol["chemin"][0]), float(sol["chemin"][1])
         res["verification_grille"] = {

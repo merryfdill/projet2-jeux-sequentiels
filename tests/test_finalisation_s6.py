@@ -7,7 +7,7 @@ pytest.importorskip("langchain_core")
 
 from src import experiences as exp  # noqa: E402
 from src.agents_llm import GAINS_ENTREE, analyser_ultimatum  # noqa: E402
-from src.jeux import jeu_entree  # noqa: E402
+from src.jeux import jeu_entree, stackelberg  # noqa: E402
 
 
 def _partie(offre, decision, defaut_p=False, defaut_r=False):
@@ -45,3 +45,14 @@ def test_recalculer_redonne_les_tableaux_du_depot(tmp_path):
                 "tableau_ultimatum_hors_defaut.csv", "tableaux.md"]:
         lire = lambda d: (d / "resultats" / nom).read_text(encoding="utf-8")
         assert lire(tmp_path) == lire(exp.RACINE)
+
+
+@pytest.mark.parametrize("a, b, c", [(100, 1, 10), (50, 2, 10), (30, 0.5, 6), (12, 1, 10),
+                                     (10.3, 1, 10), (1000, 0.01, 0)])
+def test_grille_stackelberg_retrouve_la_formule(a, b, c):
+    """La grille s'adapte a la taille du marche (avant : fausse pour les petits marches)."""
+    r = stackelberg(a, b, c)
+    g = r["verification_grille"]
+    assert g["q_meneur_grille"] == pytest.approx(r["q_meneur"], rel=1e-4)
+    assert g["q_suiveur_grille"] == pytest.approx(r["q_suiveur"], rel=1e-4)
+    assert g["gains_grille"][0] == pytest.approx(r["profit_meneur"], rel=1e-4)
