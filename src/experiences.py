@@ -3,7 +3,7 @@
 Protocole (guide du prof) :
   * 2 jeux : jeu d'entree (le LLM joue M) et ultimatum (proposant et repondant LLM) ;
   * 2 personnalites : rationnelle / agressive ;
-  * 2 modeles Ollama (par defaut llama3.1 et mistral) ;
+  * 2 modeles Ollama (par defaut llama3.1 et llama3.2:3b) ;
   * au moins 10 parties par configuration, avec des GRAINES FIXEES (graine + i pour la partie i,
     les memes graines pour toutes les configurations, donc les configurations sont comparables) ;
   * les sorties sans ligne "CHOIX :" (valeurs par defaut) sont comptees A PART.
@@ -15,7 +15,9 @@ Sorties :
   docs/figures/exp_*.png                                         (graphiques)
 
 Lancer :
-  python -m src.experiences --modeles llama3.1 mistral --n 10      (vrais modeles Ollama)
+  python -m src.experiences --modeles llama3.1 llama3.2:3b --n 10  (vrais modeles Ollama)
+  python -m src.experiences --recalculer                           (tableaux et graphiques a partir
+                                                                    des CSV existants, sans Ollama)
   python -m src.experiences --scripte --n 10                       (faux modele, test sans Ollama)
 Avec --scripte, tout est ecrit dans resultats_scripte/ et marque [SCRIPTE] :
 ces chiffres ne disent rien sur un LLM, ils prouvent seulement que le protocole tourne.
@@ -33,7 +35,7 @@ from src.agents_llm import (ETIQUETTE_SCRIPTE, PERSONNALITES, analyser_entree,
                             modele_scripte, modele_scripte_roles)
 
 RACINE = pathlib.Path(__file__).resolve().parents[1]
-MODELES_PAR_DEFAUT = ["llama3.1", "mistral"]
+MODELES_PAR_DEFAUT = ["llama3.1", "llama3.2:3b"]
 N_PAR_DEFAUT = 10
 GRAINE_PAR_DEFAUT = 42
 TOTAL = 10                                  # ultimatum : partage de 10 unites
@@ -137,6 +139,21 @@ def tableau_ultimatum(parties):
     return pd.DataFrame(lignes)
 
 
+def tableau_ultimatum_hors_defaut(parties):
+    """Memes mesures sans les valeurs par defaut (sorties ou la ligne CHOIX manque)."""
+    lignes = []
+    for (nom, perso), groupe in parties.groupby(["modele", "personnalite"], sort=False):
+        r = analyser_ultimatum(_remettre_gains(groupe, "gain_proposant", "gain_repondant"),
+                               total=TOTAL)
+        lignes.append({"modele": nom, "personnalite": perso,
+                       "n_offres_lues": r["n_offres_lues"],
+                       "offre_moyenne": r["offre_moyenne_hors_defaut"],
+                       "freq_offre_eps": r["freq_offre_eps_hors_defaut"],
+                       "n_reponses_lues": r["n_reponses_lues"],
+                       "taux_refus_offre_positive": r["taux_refus_hors_defaut"]})
+    return pd.DataFrame(lignes)
+
+
 def en_markdown(df):
     """Tableau markdown simple (sans dependance externe), nombres arrondis a 2 decimales."""
     def cellule(v):
@@ -210,25 +227,43 @@ def lancer_tout(modeles, n, graine, scripte=False, racine=RACINE):
         raise ValueError("n doit etre entre 1 et 100")
     if scripte:
         modeles = [ETIQUETTE_SCRIPTE]
+    p_entree = lancer_entree(modeles, n, graine, scripte)
+    p_ultim = lancer_ultimatum(modeles, n, graine, scripte)
+    return ecrire_resultats(p_entree, p_ultim, scripte, racine)
+
+
+def recalculer(racine=RACINE):
+    """Refait les tableaux et graphiques a partir des parties deja jouees (sans Ollama)."""
+    dossier = racine / "resultats"
+    return ecrire_resultats(pd.read_csv(dossier / "parties_entree.csv"),
+                            pd.read_csv(dossier / "parties_ultimatum.csv"), racine=racine)
+
+
+def ecrire_resultats(p_entree, p_ultim, scripte=False, racine=RACINE):
+    """Ecrit les CSV, les tableaux markdown et les graphiques."""
+    modeles = list(p_entree["modele"].unique())
+    n = int(p_entree["partie"].max()) + 1
+    graine = int(p_entree["graine"].min())
     titre = "[SCRIPTE] " if scripte else ""
     dossier = racine / ("resultats_scripte" if scripte else "resultats")
     figures = dossier / "figures" if scripte else racine / "docs" / "figures"
     dossier.mkdir(parents=True, exist_ok=True)
     figures.mkdir(parents=True, exist_ok=True)
 
-    p_entree = lancer_entree(modeles, n, graine, scripte)
-    p_ultim = lancer_ultimatum(modeles, n, graine, scripte)
     t_entree, t_ultim = tableau_entree(p_entree), tableau_ultimatum(p_ultim)
+    t_hors = tableau_ultimatum_hors_defaut(p_ultim)
 
     p_entree.to_csv(dossier / "parties_entree.csv", index=False)
     p_ultim.to_csv(dossier / "parties_ultimatum.csv", index=False)
     t_entree.to_csv(dossier / "tableau_entree.csv", index=False)
     t_ultim.to_csv(dossier / "tableau_ultimatum.csv", index=False)
+    t_hors.to_csv(dossier / "tableau_ultimatum_hors_defaut.csv", index=False)
     (dossier / "tableaux.md").write_text(
         f"# {titre}Resultats des experiences\n\n"
         f"Modeles : {', '.join(modeles)} · {n} parties par configuration · graines {graine} a "
         f"{graine + n - 1}\n\n## Jeu d'entree (EPS : ACCEPTER)\n\n{en_markdown(t_entree)}\n\n"
-        f"## Ultimatum (EPS : offre 0 ou 1, toute offre >= 1 acceptee)\n\n{en_markdown(t_ultim)}\n",
+        f"## Ultimatum (EPS : offre 0 ou 1, toute offre >= 1 acceptee)\n\n{en_markdown(t_ultim)}\n\n"
+        f"## Ultimatum hors defaut (sorties avec une ligne CHOIX)\n\n{en_markdown(t_hors)}\n",
         encoding="utf-8")
 
     for nom, fig in [("exp_entree", graphe_entree(t_entree, titre)),
@@ -247,7 +282,12 @@ def _principal():
     ap.add_argument("--n", type=int, default=N_PAR_DEFAUT, help="parties par configuration (>= 10)")
     ap.add_argument("--graine", type=int, default=GRAINE_PAR_DEFAUT)
     ap.add_argument("--scripte", action="store_true", help="faux modele (test sans Ollama)")
+    ap.add_argument("--recalculer", action="store_true",
+                    help="refaire tableaux et graphiques depuis les CSV (sans Ollama)")
     a = ap.parse_args()
+    if a.recalculer:
+        recalculer()
+        return
     try:
         t_entree, t_ultim = lancer_tout(a.modeles, a.n, a.graine, a.scripte)
     except Exception as e:                                   # Ollama arrete, modele absent...

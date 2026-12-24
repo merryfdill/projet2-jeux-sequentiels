@@ -34,7 +34,7 @@ PERSONNALITES = {
                   "et tu refuses de te laisser dominer, meme si cela te coute un peu."),
 }
 
-# Jeu d'entree : gains (E, M). ATTENTION : valeurs a ALIGNER avec le cours / le TP6.
+# Jeu d'entree : gains (E, M), identiques a ceux de src/jeux.jeu_entree (verifie par un test).
 # Le gain moyen de E du sujet, 2*f_acc - f_comb, correspond a E = 2 si Accepter et -1 si Combattre.
 GAINS_ENTREE = {"ACCEPTER": (2, 2), "COMBATTRE": (-1, 0)}
 
@@ -206,6 +206,10 @@ def analyser_ultimatum(parties, total=10):
     eps = eps_ultimatum(total, None)["offres_eps"]
     sans_defaut = [p for p in parties if not p["defaut_proposant"] and not p["defaut_repondant"]]
     positives = [p for p in parties if p["offre"] >= 1]
+    # Hors defaut, chaque role est filtre separement : le repondant a bien vu l'offre enregistree,
+    # donc sa reponse reste valable meme si cette offre vient d'une valeur par defaut.
+    offres_lues = [p["offre"] for p in parties if not p["defaut_proposant"]]
+    reponses_lues = [p for p in positives if not p["defaut_repondant"]]
     return {"n": n, "offres_eps": eps,
             "repartition_offres": dict(sorted(Counter(p["offre"] for p in parties).items())),
             "offre_moyenne": _moy(p["offre"] for p in parties),
@@ -217,7 +221,12 @@ def analyser_ultimatum(parties, total=10):
             "gain_moyen_repondant": _moy(p["gains"][1] for p in parties),
             "taux_defaut_proposant": (sum(p["defaut_proposant"] for p in parties) / n) if n else None,
             "taux_defaut_repondant": (sum(p["defaut_repondant"] for p in parties) / n) if n else None,
-            "n_sans_defaut": len(sans_defaut)}
+            "n_sans_defaut": len(sans_defaut),
+            "n_offres_lues": len(offres_lues),
+            "offre_moyenne_hors_defaut": _moy(offres_lues),
+            "freq_offre_eps_hors_defaut": _moy(o in eps for o in offres_lues),
+            "n_reponses_lues": len(reponses_lues),
+            "taux_refus_hors_defaut": _moy(p["decision"] == "REFUSER" for p in reponses_lues)}
 
 
 # ----------------------------------------------------------------------------

@@ -1,0 +1,5 @@
+modele,personnalite,n_offres_lues,offre_moyenne,freq_offre_eps,n_reponses_lues,taux_refus_offre_positive
+llama3.1,rationnelle,9,4.111111111111111,0.2222222222222222,9,0.5555555555555556
+llama3.1,agressive,6,1.0,1.0,8,1.0
+llama3.2:3b,rationnelle,8,5.0,0.0,7,0.8571428571428571
+llama3.2:3b,agressive,9,5.222222222222222,0.0,2,0.5

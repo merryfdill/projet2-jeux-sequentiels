@@ -7,7 +7,8 @@ Etat d'avancement
   [S1] backward_induction (version du cours, un seul plan)      -> FAIT
   [S2] backward_induction_tous, sous_jeu_simultane, est_nash,
        stackelberg, ultimatum                                   -> FAIT
-  [S3] mille_pattes a n etapes                                  -> A FAIRE
+  [S3] mille_pattes a n etapes                                  -> FAIT
+  [S4] valider_arbre (format et taille des arbres)              -> FAIT
 
 Conventions
 -----------
@@ -367,7 +368,7 @@ def ultimatum(total=10, accepte_indifference=True):
 
 
 # ----------------------------------------------------------------------------
-# A coder (S3)
+# 5. Mille-pattes a n etapes et jeu d'entree
 # ----------------------------------------------------------------------------
 
 N_MAX_MILLE_PATTES = 200
@@ -446,10 +447,10 @@ def resoudre_mille_pattes(n=3, f_arret=gains_arret, f_fin=gains_fin):
 def jeu_entree():
     """Jeu d'entree : E (joueur 0) Entrer / Rester_dehors ; si Entrer, M (joueur 1)
     Accepter / Combattre. EPS attendu (cours) : Entrer, Accepter, gains (2, 2).
-    ATTENTION : les gains hors EPS sont a REMPLACER par ceux du cours si differents."""
+    Combattre vaut (-1, 0) : E perd 1, d'apres la formule du sujet (gain de E = 2*f_acc - f_comb)."""
     return {"joueur": 0, "actions": {
         "Entrer": {"joueur": 1, "actions": {
-            "Accepter": {"gains": [2, 2]}, "Combattre": {"gains": [0, 0]}}},
+            "Accepter": {"gains": [2, 2]}, "Combattre": {"gains": [-1, 0]}}},
         "Rester_dehors": {"gains": [1, 5]}}}
 
 
