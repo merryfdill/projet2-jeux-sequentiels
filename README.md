@@ -106,3 +106,57 @@ Le jeu du mille-pattes sera vérifié après l'implémentation de sa fonction en
 Format : `[Prénom] verbe + objet`
 
 Chaque membre fait au moins un commit par semaine.
+
+<!-- S6-yasmine -->
+
+## Finalisation des outils de l'agent - S6
+
+Trois nouveaux outils LangChain ont ete developpes et integres
+a l'agent pour la resolution des jeux sequentiels et simultanes.
+
+| Outil | Fonctionnalite |
+|---|---|
+| resoudre_arbre | Induction a rebours |
+| stackelberg | Equilibre de Stackelberg |
+| mille_pattes_eps | Resolution du jeu du mille-pattes |
+| ultimatum_eps | Equilibre du jeu de l'ultimatum |
+| sous_jeu_nash | Equilibres de Nash purs et mixtes |
+
+Les outils disposent de parametres controles, de types annotes,
+de descriptions explicites et de sorties structurees au format JSON.
+
+## Installation et execution
+
+    python -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+    pip install -r requirements.txt
+
+## Tests et validation
+
+    python -m pytest -q
+    python agent_tj_sma.py
+
+Les tests automatises et les demonstrations locales ont ete
+executes avec succes.
+
+| Verification | Resultat |
+|---|---|
+| Tests automatises | 102 tests reussis |
+| Syntaxe Python | Valide |
+| Integration des cinq outils | Validee |
+| Jeu du mille-pattes | Stop, gains (1, 0) |
+| Jeu de l'ultimatum | Offre 1, gains (9, 1) |
+| Equilibres de Nash | Deux equilibres purs et un mixte |
+| Equilibre de Stackelberg | Conforme au resultat theorique |
+| Gestion des entrees invalides | Validee |
+
+Les resultats obtenus correspondent aux resultats theoriques
+attendus. Les tests confirment le bon fonctionnement des outils
+et leur integration dans l'agent.
+
+## Demonstrations
+
+    python -m src.jeux
+    python -m src.graphiques
+    python -m src.agents_llm --jeu ultimatum --n 5
+

@@ -10,6 +10,7 @@ from langchain_ollama import ChatOllama
 from src.jeux import (backward_induction, backward_induction_tous, construire_ultimatum,
                       jeu_entree, mille_pattes)
 from src.jeux import stackelberg as stackelberg_calcul
+from src.outils_projet2 import OUTILS_PROJET2
 
 MODEL_NAME = "llama3.1"
 
@@ -199,7 +200,7 @@ def stackelberg(a: float, b: float, c: float) -> str:
 for _t in (resoudre_arbre, stackelberg):
     _t.handle_validation_error = _erreur_arguments
 
-TOOLS = [resoudre_arbre, stackelberg]
+TOOLS = [resoudre_arbre, stackelberg] + OUTILS_PROJET2
 TOOLS_PAR_NOM = {t.name: t for t in TOOLS}
 
 
