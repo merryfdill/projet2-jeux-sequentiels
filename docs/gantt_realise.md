@@ -1,14 +1,14 @@
 # Gantt réalisé – Projet 2 : Jeux séquentiels (Groupe 2)
 
-Version : réalisée, mise à jour chaque semaine (dernière mise à jour : fin de S6, 24/12/2026). Le plan de départ est dans `gantt_previsionnel.md`.
+Version : réalisée, mise à jour chaque semaine (version finale, fin de S7, 25/12/2026). Le plan de départ est dans `gantt_previsionnel.md`.
 
 Le prof ne fixe pas de séance hebdomadaire : il donne un délai pour chaque étape. Les dates « réalisées » ci-dessous sont donc celles des commits sur le dépôt. Les semaines S5 à S7 sont **replanifiées** (7 jours chacune à partir du 14/12) et seront ajustées aux délais donnés par le prof.
 
-Légende des barres : gris = fait, bleu clair = en cours, bleu = à faire, rouge = jalon critique.
+Légende des barres : gris = fait, bleu = en cours, rouge = tâche ou jalon critique. L'explication détaillée des écarts est dans `docs/explication_ecarts_gantt.md`.
 
 ```mermaid
 gantt
-    title Projet 2 - Jeux séquentiels - Planning réalisé (au 24/12/2026, fin de S6)
+    title Projet 2 - Jeux séquentiels - Planning réalisé (au 25/12/2026, fin de S7)
     dateFormat YYYY-MM-DD
     axisFormat %d/%m
     todayMarker off
@@ -55,14 +55,15 @@ gantt
     Finalisation agent et README (Yasmine)             :done, s6b, 2026-12-21, 4d
     Tests et analyse des écarts à l EPS (Zineb)        :done, s6c, 2026-12-21, 4d
     Rapport à 80 pourcent avec planning (Imane)        :crit, done, s6d, 2026-12-21, 2d
-    Point S6 et rapport 80 pourcent (Yasmine)          :milestone, m6, 2026-12-27, 0d
+    Point S6 déposé (Yasmine)                          :done, milestone, m6, 2026-12-24, 0d
 
     section S7 Rapport final et bilan (replanifiée)
-    Relecture finale du code et du dépôt (Meryem)      :active, s7a, 2026-12-24, 11d
-    Vérification du code zippé (Yasmine)               :s7b, 2026-12-28, 7d
-    Relecture croisée et derniers tests (Zineb)        :s7c, 2026-12-28, 7d
-    Rapport final et planning réalisé (Imane)          :crit, s7d, 2026-12-28, 7d
-    Remise rapport et code zippé et bilan (Imane)      :milestone, m7, 2027-01-03, 0d
+    Relecture finale du code et du dépôt (Meryem)      :done, s7a, 2026-12-24, 1d
+    Prompt, README et vérification du code zippé (Yasmine) :done, s7b, 2026-12-24, 1d
+    Derniers tests, 112 réussis (Zineb)                :done, s7c, 2026-12-24, 1d
+    Relecture croisée du rapport (Zineb)               :done, s7e, 2026-12-25, 1d
+    Rapport final, Gantt et bilan (Imane)              :crit, done, s7d, 2026-12-25, 1d
+    Remise rapport et code zippé (Imane)               :crit, milestone, m7, 2027-01-03, 0d
 ```
 
 Source éditable : `docs/gantt_realise.mmd` · Image : `docs/gantt_realise.png`
@@ -77,9 +78,9 @@ Source éditable : `docs/gantt_realise.mmd` · Image : `docs/gantt_realise.png`
 | S4 Agent et mi-parcours | 06/12 | 13/12 | +7 j | fait | 4 tâches livrées le 13/12 ; point S4 présenté par Imane |
 | S5 Expériences | 13/12 | 14/12 | +1 j | fait | Quatre tâches finies le 14/12 ; point d'avancement S5 déposé le 24/12 (+11 j) |
 | S6 Tests et rédaction | 20/12 | 24/12 | +4 j | fait | Rapport à 80 % le 22/12 ; code, tableaux, agent, README et analyse des écarts le 24/12 ; point S6 à déposer (Yasmine, prévu le 27/12) |
-| S7 Rapport final et bilan | 27/12 | — | — | en cours | Replanifiée : 28/12 → 03/01 ; démarrée le 24/12 par la première relecture du code et du dépôt (Meryem) |
+| S7 Rapport final et bilan | 27/12 | 25/12 | −2 j | fait | Relecture du code, vérification du code zippé, tests (112 réussis) le 24/12 ; relecture croisée du rapport (Zineb), rapport final, Gantt et bilan le 25/12 ; remise le 03/01 au plus tard |
 
-**Analyse des écarts.** S1 et S2 ont été terminées en avance. Le décalage commence en S3 (+4 jours), sans séance la semaine du 26/11. Les points d'avancement ont été déposés après les tâches (S2 surtout). S4 a repris après le dépôt du point S3 (04/12) et ses 4 tâches ont été livrées le 13/12 (+7 jours). S5 a démarré dès le 13/12 et ses quatre tâches étaient faites le 14/12 ; son point d'avancement n'a été déposé que le 24/12. S6 a été livrée en fin de semaine (rapport à 80 % le 22/12, le reste le 24/12), soit +4 jours. S7 a démarré le 24/12 et reste prévue du 28/12 au 03/01.
+**Analyse des écarts.** Voir `docs/explication_ecarts_gantt.md` : le projet termine avec 2 jours d'avance sur la date prévue initialement (27/12), malgré un retard maximal de 7 jours en S4.
 
 ## Tâches (responsable, début, fin réelle, statut)
 
@@ -112,7 +113,12 @@ Source éditable : `docs/gantt_realise.mmd` · Image : `docs/gantt_realise.png`
 | S6 | Finalisation du code et des tableaux | Meryem | 21/12 | 24/12 | fait |
 | S6 | Outils, agent et README | Yasmine | 21/12 | 24/12 | fait |
 | S6 | Analyse des écarts à l'EPS | Zineb | 21/12 | 24/12 | fait |
-| S7 | Première relecture du code et du dépôt | Meryem | 24/12 | — | en cours |
+| S6 | Point d'avancement S6 (déposé ; présentation prévue le 27/12) | Yasmine | 24/12 | 24/12 | fait |
+| S7 | Relecture du code et du dépôt, correction de la grille Stackelberg | Meryem | 24/12 | 24/12 | fait |
+| S7 | Correction du prompt, du README et vérification du code zippé | Yasmine | 24/12 | 24/12 | fait |
+| S7 | Dernière exécution des tests (112 réussis) | Zineb | 24/12 | 24/12 | fait |
+| S7 | Relecture croisée du rapport | Zineb | 25/12 | 25/12 | fait |
+| S7 | Rapport final, Gantt réalisé final, explication des écarts, bilan | Imane | 25/12 | 25/12 | fait |
 
 ## Rotation des rôles (fin de S4)
 
@@ -135,5 +141,6 @@ Source éditable : `docs/gantt_realise.mmd` · Image : `docs/gantt_realise.png`
 | Point d'avancement S4 + rotation des rôles | 06/12 | 14/12 | Imane | fait (en retard) |
 | Point d'avancement S5 | 13/12 | 24/12 | Meryem | fait (en retard) |
 | Rapport à 80 % | 20/12 | 22/12 | Imane | fait (en retard) |
-| Point d'avancement S6 | 20/12 | — (prévu le 27/12) | Yasmine | à faire |
-| Remise rapport + code zippé + bilan S7 | 27/12 | — | Imane | à faire |
+| Point d'avancement S6 | 20/12 | 24/12 (présentation le 27/12) | Yasmine | fait (en retard) |
+| Rapport final, Gantt final et bilan prêts | 27/12 | 25/12 | Imane | fait (en avance) |
+| Remise rapport + code zippé | 27/12 (délai du prof : 03/01) | — | Imane | à faire |
